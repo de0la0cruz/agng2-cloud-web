@@ -1,0 +1,22 @@
+{
+  "slug": "agng2-cloud-web",
+  "workspace_app_dir": "apps/cloud-web",
+  "base_url": "http://127.0.0.1:3100",
+  "start": [
+    {"name": "next-dev", "cmd": ["node", "../../node_modules/next/dist/bin/next", "dev", "--webpack", "-p", "3100", "-H", "127.0.0.1"], "cwd": "{app}",
+     "env": {"NEXT_TELEMETRY_DISABLED": "1"}, "port": 3100, "ready_url": "http://127.0.0.1:3100/", "timeout": 240}
+  ],
+  "goal": "Visit the AG:NG member portal as a new visitor: open the home page, read the about and method pages, check the station status page, open the sign-up page, and read the privacy page. Say done after the privacy page.",
+  "required": ["open_home", "open_about", "open_method", "open_status", "open_sign_up", "open_privacy"],
+  "max_steps": 14,
+  "actions": {
+    "open_home": {"describe": "open the portal home page", "method": "GET", "path": "/", "expect": {"contains": ["AG:NG"], "title_not": "not found|404|error"}},
+    "open_about": {"describe": "open the about page", "method": "GET", "path": "/about", "expect": {"title_not": "not found|404|error"}},
+    "open_method": {"describe": "open the method page", "method": "GET", "path": "/method", "expect": {"title_not": "not found|404|error"}},
+    "open_status": {"describe": "open the station status page", "method": "GET", "path": "/status", "expect": {"title_not": "not found|404|error"}},
+    "open_sign_in": {"describe": "open the sign-in page", "method": "GET", "path": "/sign-in", "expect": {"title_not": "not found|404|error"}},
+    "open_sign_up": {"describe": "open the sign-up page", "method": "GET", "path": "/sign-up", "expect": {"title_not": "not found|404|error"}},
+    "open_privacy": {"describe": "open the privacy page", "method": "GET", "path": "/privacy", "expect": {"title_not": "not found|404|error"}},
+    "open_terms": {"describe": "open the terms page", "method": "GET", "path": "/terms", "expect": {"title_not": "not found|404|error"}}
+  }
+}
