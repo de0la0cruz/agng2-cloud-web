@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>AG:NG Corpus Architect — live proxy</title>
+  </head>
+  <body>
+    <main>
+      <h1>AG:NG Corpus Architect</h1>
+      <p>• AntiGod_:_NotGod •</p>
+      <p><strong>LIVE_PROXY_UNPRIVILEGED</strong></p>
+      <p>
+        This static shell confirms the application identity and current release lane. It has no
+        sign-in, corpus, member, provider, upload, mutation, or authenticated API authority. It is
+        not the accepted member portal or a production-ready application.
+      </p>
+      <dl>
+        <dt>Source commit</dt>
+        <dd><code>__AGNG_COMMIT_SHA__</code></dd>
+        <dt>Mode</dt>
+        <dd>Static only</dd>
+      </dl>
+    </main>
+  </body>
+</html>

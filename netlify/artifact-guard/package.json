@@ -1,0 +1,10 @@
+{
+  "name": "@agng/netlify-artifact-guard",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "plugin.js",
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "agng-netlify-manual-targets-v1",
+  "applicationEnvironment": "preview",
+  "deployChannel": "production",
+  "targets": {
+    "member": {
+      "siteId": "00000000-0000-0000-0000-000000000000",
+      "productionUrl": "https://replace-member-site.netlify.app",
+      "environmentNames": [
+        "CLOUD_DATABASE_URL_PORTAL_RUNTIME",
+        "CLOUD_IDENTITY_DELETION_VERIFY_PUBLIC_KEY_SPKI_BASE64URL",
+        "CLOUD_PORTAL_BUILD_ID",
+        "CLOUD_PORTAL_ENVIRONMENT",
+        "CLOUD_PORTAL_ORIGIN",
+        "CLOUD_PORTAL_RUNTIME",
+        "CLOUD_SUPABASE_EGRESS_BUCKET",
+        "CLOUD_SUPABASE_INGRESS_BUCKET",
+        "CLOUD_SUPABASE_PROJECT_URL",
+        "CLOUD_SUPABASE_SECRET_KEY",
+        "NEXT_PUBLIC_CLOUD_PORTAL_MODE",
+        "NEXT_PUBLIC_CLOUD_PROTOCOL_ID",
+        "NEXT_PUBLIC_CLOUD_REGISTRATION_MODE",
+        "NEXT_PUBLIC_SUPABASE_URL",
+        "PORTAL_RUNTIME_MODE"
+      ]
+    },
+    "device": {
+      "siteId": "00000000-0000-0000-0000-000000000000",
+      "productionUrl": "https://replace-device-site.netlify.app",
+      "environmentNames": [
+        "CLOUD_DATABASE_URL_DEVICE_RUNTIME",
+        "CLOUD_PORTAL_BUILD_ID",
+        "CLOUD_PORTAL_ENVIRONMENT",
+        "CLOUD_PORTAL_RUNTIME",
+        "CLOUD_SUPABASE_EGRESS_BUCKET",
+        "CLOUD_SUPABASE_INGRESS_BUCKET",
+        "CLOUD_SUPABASE_PROJECT_URL",
+        "CLOUD_SUPABASE_SECRET_KEY"
+      ]
+    },
+    "deletion-storage": {
+      "siteId": "00000000-0000-0000-0000-000000000000",
+      "productionUrl": "https://replace-deletion-storage-site.netlify.app",
+      "environmentNames": [
+        "CLOUD_DATABASE_URL_DELETION_MAINTENANCE_RUNTIME",
+        "CLOUD_DATABASE_URL_OWNER_EXPORT_RUNTIME",
+        "CLOUD_IDENTITY_DELETION_ENDPOINT",
+        "CLOUD_IDENTITY_DELETION_SIGNING_PRIVATE_KEY_PKCS8_BASE64URL",
+        "CLOUD_PORTAL_BUILD_ID",
+        "CLOUD_PORTAL_ENVIRONMENT",
+        "CLOUD_PORTAL_RUNTIME",
+        "CLOUD_SUPABASE_EGRESS_BUCKET",
+        "CLOUD_SUPABASE_INGRESS_BUCKET",
+        "CLOUD_SUPABASE_PROJECT_URL",
+        "CLOUD_SUPABASE_SECRET_KEY"
+      ]
+    },
+    "retention": {
+      "siteId": "00000000-0000-0000-0000-000000000000",
+      "productionUrl": "https://replace-retention-site.netlify.app",
+      "environmentNames": [
+        "CLOUD_DATABASE_URL_MAINTENANCE_RUNTIME",
+        "CLOUD_PORTAL_BUILD_ID",
+        "CLOUD_PORTAL_ENVIRONMENT",
+        "CLOUD_PORTAL_RUNTIME",
+        "CLOUD_SUPABASE_PROJECT_URL"
+      ]
+    }
+  }
+}

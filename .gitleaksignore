@@ -1,0 +1,16 @@
+# Reviewed false positives: test idempotency keys, fake secret-shaped test markers, and sha256 file hashes.
+agng2-cloud-web/tests/member-gateway.test.ts:generic-api-key:1038
+agng2-cloud-web/tests/member-gateway.test.ts:generic-api-key:1192
+agng2-cloud-web/tests/member-gateway.test.ts:generic-api-key:1210
+agng2-cloud-web/tests/ui-coverage-map.v1.json:generic-api-key:93
+agng2-cloud-web/tests/ui-coverage-map.v1.json:generic-api-key:94
+agng2-cloud-web/tests/ui-coverage-map.v1.json:generic-api-key:95
+agng2-cloud-web/tests/ui-coverage-map.v1.json:generic-api-key:109
+agng2-cloud-web/tests/ui-coverage-map.v1.json:generic-api-key:111
+agng2-cloud-web/tests/ui-coverage-map.v1.json:generic-api-key:123
+agng2-cloud-web/tests/ui-coverage-map.v1.json:generic-api-key:151
+agng2-cloud-web/tests/ui-coverage-map.v1.json:generic-api-key:154
+agng2-cloud-web/tests/netlify-four-site-runner.test.ts:generic-api-key:2845
+agng2-cloud-web/tests/device-gateway.test.ts:generic-api-key:1042
+agng2-cloud-web/tests/device-gateway.test.ts:generic-api-key:1080
+agng2-cloud-web/tests/device-gateway.test.ts:generic-api-key:1095

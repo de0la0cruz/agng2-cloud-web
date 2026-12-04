@@ -1,0 +1,19 @@
+# Repository-root monorepo configuration for the reduced cloud member portal only.
+
+[build]
+  command = "corepack pnpm --filter @agng/cloud-web build"
+  publish = "apps/cloud-web/.next"
+
+[build.environment]
+  NODE_VERSION = "24.18.0"
+  PNPM_VERSION = "11.20.0"
+  NETLIFY_NEXT_SKEW_PROTECTION = "true"
+
+[functions]
+  directory = "apps/cloud-web/netlify/deploy/member"
+  node_bundler = "esbuild"
+
+[[plugins]]
+  package = "./apps/cloud-web/netlify/artifact-guard"
+  [plugins.inputs]
+    unit = "member"

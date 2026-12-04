@@ -1,0 +1,5 @@
+name: netlify-plugin-agng-artifact-guard
+inputs:
+  - name: unit
+    description: Exact deploy-unit id from apps/cloud-web/netlify/deploy-units.json
+    required: true

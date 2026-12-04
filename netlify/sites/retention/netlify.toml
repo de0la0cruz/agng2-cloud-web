@@ -1,0 +1,31 @@
+# Retention scheduler deploy unit. Netlify Identity must remain disabled on this site.
+
+[build]
+  command = "corepack pnpm --filter @agng/cloud-web typecheck"
+  publish = "apps/cloud-web/netlify/function-only-public"
+
+[build.environment]
+  NODE_VERSION = "24.18.0"
+  PNPM_VERSION = "11.20.0"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+[functions]
+  directory = "apps/cloud-web/netlify/deploy/retention"
+  node_bundler = "esbuild"
+
+[[plugins]]
+  package = "./apps/cloud-web/netlify/artifact-guard"
+  [plugins.inputs]
+    unit = "retention"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "private, no-store, max-age=0"
+    Content-Security-Policy = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Referrer-Policy = "no-referrer"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow, noarchive"

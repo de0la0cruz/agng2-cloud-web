@@ -1,0 +1,27 @@
+{
+  "name": "@agng/cloud-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build --webpack",
+    "dev": "next dev --webpack",
+    "start": "next start",
+    "test": "vitest run --config vitest.config.ts",
+    "test:deploy-config": "vitest run --config vitest.config.ts tests/netlify-deploy-units.test.ts",
+    "test:governor": "vitest run --config vitest.config.ts netlify/release-governor/tests",
+    "typecheck": "tsc --noEmit --pretty false"
+  },
+  "dependencies": {
+    "@agng/cloud-contracts": "workspace:*",
+    "@agng/cloud-db": "workspace:*",
+    "@agng/product-application-contract": "workspace:*",
+    "@agng/regex-ontology": "workspace:*",
+    "@netlify/functions": "5.3.0",
+    "@netlify/identity": "1.2.0",
+    "next": "16.2.10",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "zod": "4.4.3"
+  }
+}

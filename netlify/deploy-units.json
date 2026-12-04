@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "agng-netlify-deploy-units-v2",
+  "runtimePolicy": {
+    "policyVersion": "agng-netlify-bounded-serverless-v1",
+    "executionModel": "bounded-serverless-only",
+    "allowedUnitClasses": ["function-only-serverless", "member-serverless"],
+    "allowedEntrypointClasses": [
+      "bounded-http-gateway",
+      "bounded-identity-event",
+      "bounded-scheduled-task"
+    ],
+    "forbiddenPersistentWorkloadClasses": [
+      "blockchain-indexer",
+      "blockchain-node",
+      "blockchain-relayer",
+      "bullmq-worker",
+      "daemon",
+      "long-lived-connection",
+      "long-lived-consumer",
+      "persistent-supervisor",
+      "persistent-worker",
+      "queue-consumer"
+    ],
+    "forbiddenPackageNames": [
+      "@agng/blockchain-indexer",
+      "@agng/blockchain-node",
+      "@agng/blockchain-relayer",
+      "@agng/cloud-bridge",
+      "@agng/worker",
+      "bullmq",
+      "ioredis"
+    ],
+    "forbiddenWorkspaceRoots": [
+      "apps/blockchain-indexer",
+      "apps/blockchain-node",
+      "apps/blockchain-relayer",
+      "apps/cloud-bridge",
+      "apps/worker"
+    ]
+  },
+  "deployUnits": [
+    {
+      "id": "member",
+      "configFile": "netlify.toml",
+      "functionsDirectory": "apps/cloud-web/netlify/deploy/member",
+      "identity": "required",
+      "runtimeClass": "member-serverless",
+      "entrypoints": ["identity-deletion-command.ts", "identity.ts", "member-gateway.ts"],
+      "entrypointClasses": {
+        "identity-deletion-command.ts": "bounded-http-gateway",
+        "identity.ts": "bounded-identity-event",
+        "member-gateway.ts": "bounded-http-gateway"
+      },
+      "requiredEnvironment": [
+        "CLOUD_DATABASE_URL_PORTAL_RUNTIME",
+        "CLOUD_IDENTITY_DELETION_VERIFY_PUBLIC_KEY_SPKI_BASE64URL",
+        "CLOUD_PORTAL_BUILD_ID",
+        "CLOUD_PORTAL_ENVIRONMENT",
+        "CLOUD_PORTAL_ORIGIN",
+        "CLOUD_PORTAL_RUNTIME",
+        "CLOUD_SUPABASE_EGRESS_BUCKET",
+        "CLOUD_SUPABASE_INGRESS_BUCKET",
+        "CLOUD_SUPABASE_PROJECT_URL",
+        "CLOUD_SUPABASE_SECRET_KEY",
+        "NEXT_PUBLIC_CLOUD_PORTAL_MODE",
+        "NEXT_PUBLIC_CLOUD_PROTOCOL_ID",
+        "NEXT_PUBLIC_CLOUD_REGISTRATION_MODE",
+        "NEXT_PUBLIC_SUPABASE_URL",
+        "PORTAL_RUNTIME_MODE"
+      ]
+    },
+    {
+      "id": "device",
+      "configFile": "netlify.device.toml",
+      "functionsDirectory": "apps/cloud-web/netlify/deploy/device",
+      "identity": "forbidden",
+      "runtimeClass": "function-only-serverless",
+      "entrypoints": ["device-gateway.ts"],
+      "entrypointClasses": {
+        "device-gateway.ts": "bounded-http-gateway"
+      },
+      "requiredEnvironment": [
+        "CLOUD_DATABASE_URL_DEVICE_RUNTIME",
+        "CLOUD_PORTAL_BUILD_ID",
+        "CLOUD_PORTAL_ENVIRONMENT",
+        "CLOUD_PORTAL_RUNTIME",
+        "CLOUD_SUPABASE_EGRESS_BUCKET",
+        "CLOUD_SUPABASE_INGRESS_BUCKET",
+        "CLOUD_SUPABASE_PROJECT_URL",
+        "CLOUD_SUPABASE_SECRET_KEY"
+      ]
+    },
+    {
+      "id": "deletion-storage",
+      "configFile": "netlify.deletion-storage.toml",
+      "functionsDirectory": "apps/cloud-web/netlify/deploy/deletion-storage",
+      "identity": "forbidden",
+      "runtimeClass": "function-only-serverless",
+      "entrypoints": ["deletion-maintenance.ts", "owner-export.ts", "storage-maintenance.ts"],
+      "entrypointClasses": {
+        "deletion-maintenance.ts": "bounded-scheduled-task",
+        "owner-export.ts": "bounded-scheduled-task",
+        "storage-maintenance.ts": "bounded-scheduled-task"
+      },
+      "requiredEnvironment": [
+        "CLOUD_DATABASE_URL_DELETION_MAINTENANCE_RUNTIME",
+        "CLOUD_DATABASE_URL_OWNER_EXPORT_RUNTIME",
+        "CLOUD_IDENTITY_DELETION_ENDPOINT",
+        "CLOUD_IDENTITY_DELETION_SIGNING_PRIVATE_KEY_PKCS8_BASE64URL",
+        "CLOUD_PORTAL_BUILD_ID",
+        "CLOUD_PORTAL_ENVIRONMENT",
+        "CLOUD_PORTAL_RUNTIME",
+        "CLOUD_SUPABASE_EGRESS_BUCKET",
+        "CLOUD_SUPABASE_INGRESS_BUCKET",
+        "CLOUD_SUPABASE_PROJECT_URL",
+        "CLOUD_SUPABASE_SECRET_KEY"
+      ]
+    },
+    {
+      "id": "retention",
+      "configFile": "netlify.retention.toml",
+      "functionsDirectory": "apps/cloud-web/netlify/deploy/retention",
+      "identity": "forbidden",
+      "runtimeClass": "function-only-serverless",
+      "entrypoints": ["retention-cleanup.ts"],
+      "entrypointClasses": {
+        "retention-cleanup.ts": "bounded-scheduled-task"
+      },
+      "requiredEnvironment": [
+        "CLOUD_DATABASE_URL_MAINTENANCE_RUNTIME",
+        "CLOUD_PORTAL_BUILD_ID",
+        "CLOUD_PORTAL_ENVIRONMENT",
+        "CLOUD_PORTAL_RUNTIME",
+        "CLOUD_SUPABASE_PROJECT_URL"
+      ]
+    }
+  ]
+}
